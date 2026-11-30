@@ -212,8 +212,18 @@ class SpeakMateRepository(
                 }
             }
             if (filtered.isEmpty()) return Result.success(Unit)
+            val docRef = db.collection("users").document(userId)
+            if (!docRef.get().await().exists()) {
+                val user = auth.currentUser
+                ensureUserProfile(
+                    userId = uid,
+                    displayName = user?.displayName ?: "Learner",
+                    email = user?.email ?: "",
+                    photoUrl = user?.photoUrl?.toString()
+                )
+            }
             filtered["updatedAt"] = FieldValue.serverTimestamp()
-            db.collection("users").document(userId).update(filtered).await()
+            docRef.update(filtered).await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
@@ -295,7 +305,17 @@ class SpeakMateRepository(
                 "updatedAt" to FieldValue.serverTimestamp()
             )
             docPath = "users/$uid"
-            db.collection("users").document(uid).update(statsUpdate).await()
+            val userDocRef = db.collection("users").document(uid)
+            if (!userDocRef.get().await().exists()) {
+                val user = auth.currentUser
+                ensureUserProfile(
+                    userId = uid,
+                    displayName = user?.displayName ?: "Learner",
+                    email = user?.email ?: "",
+                    photoUrl = user?.photoUrl?.toString()
+                )
+            }
+            userDocRef.update(statsUpdate).await()
 
             Result.success(preparedSession.copy(id = sessionDoc.id))
         } catch (e: CancellationException) {

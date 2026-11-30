@@ -3,6 +3,7 @@ package com.example.data
 import android.util.Log
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
 import com.google.firebase.ai.type.Schema
 import com.google.firebase.ai.type.generationConfig
 import kotlinx.coroutines.CancellationException
@@ -12,6 +13,7 @@ import org.json.JSONObject
 import kotlin.math.roundToInt
 
 private const val TAG = "GeminiCoachService"
+private const val MODEL_NAME = "gemini-3.8-flash"
 
 data class CoachTurnResponse(
     val reply: String,
@@ -71,9 +73,13 @@ class GeminiCoachService {
         )
     )
 
+    private val aiBackend by lazy {
+        Firebase.ai(backend = GenerativeBackend.googleAI())
+    }
+
     private val turnModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = "gemini-3.8-flash",
+        aiBackend.generativeModel(
+            modelName = MODEL_NAME,
             generationConfig = generationConfig {
                 responseMimeType = "application/json"
                 responseSchema = coachTurnSchema
@@ -83,8 +89,8 @@ class GeminiCoachService {
     }
 
     private val evaluationModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = "gemini-3.8-flash",
+        aiBackend.generativeModel(
+            modelName = MODEL_NAME,
             generationConfig = generationConfig {
                 responseMimeType = "application/json"
                 responseSchema = evaluationSchema
@@ -94,14 +100,38 @@ class GeminiCoachService {
     }
 
     private val cueCardModel by lazy {
-        Firebase.ai.generativeModel(
-            modelName = "gemini-3.8-flash",
+        aiBackend.generativeModel(
+            modelName = MODEL_NAME,
             generationConfig = generationConfig {
                 responseMimeType = "application/json"
                 responseSchema = cueCardSchema
                 temperature = 0.85f
             }
         )
+    }
+
+    private fun parseJsonObject(raw: String): JSONObject {
+        val trimmed = raw.trim()
+        if (trimmed.startsWith("{")) {
+            return JSONObject(trimmed)
+        }
+        val start = trimmed.indexOf('{')
+        val end = trimmed.lastIndexOf('}')
+        if (start >= 0 && end > start) {
+            return JSONObject(trimmed.substring(start, end + 1))
+        }
+        throw IllegalStateException("Malformed JSON returned by AI service.")
+    }
+
+    private fun JSONObject.optNonBlank(key: String, fallback: String): String {
+        if (!has(key) || isNull(key)) return fallback
+        return optString(key, "").trim().ifBlank { fallback }
+    }
+
+    private fun safeHalfBand(json: JSONObject, key: String, fallback: Double = 6.5): Double {
+        val raw = if (json.has(key) && !json.isNull(key)) json.optDouble(key, fallback) else fallback
+        if (raw.isNaN() || raw.isInfinite()) return fallback
+        return ((raw * 2.0).roundToInt() / 2.0).coerceIn(4.0, 9.0)
     }
 
     suspend fun generateCoachReply(
@@ -138,14 +168,20 @@ class GeminiCoachService {
             val rawJson = response.text
                 ?: return Result.failure(IllegalStateException("Gemini returned an empty response."))
 
-            val json = JSONObject(rawJson)
+            val json = parseJsonObject(rawJson)
             Result.success(
                 CoachTurnResponse(
-                    reply = json.optString("reply", "That's really interesting! Could you tell me a bit more about what made that stand out to you?"),
+                    reply = json.optNonBlank(
+                        "reply",
+                        "That's really interesting! Could you tell me a bit more about what made that stand out to you?"
+                    ),
                     pronunciationPercent = json.optInt("pronunciationPercent", 88).coerceIn(60, 99),
-                    intonationNote = json.optString("intonationNote", "Smooth").take(24),
-                    suggestionTitle = json.optString("suggestionTitle", "Expand your response").take(60),
-                    suggestionPhrase = json.optString("suggestionPhrase", "\"What I found particularly memorable was...\"").take(140)
+                    intonationNote = json.optNonBlank("intonationNote", "Smooth").take(24),
+                    suggestionTitle = json.optNonBlank("suggestionTitle", "Expand your response").take(60),
+                    suggestionPhrase = json.optNonBlank(
+                        "suggestionPhrase",
+                        "\"What I found particularly memorable was...\""
+                    ).take(140)
                 )
             )
         } catch (e: TimeoutCancellationException) {
@@ -191,9 +227,7 @@ class GeminiCoachService {
             val rawJson = response.text
                 ?: return Result.failure(IllegalStateException("Gemini returned an empty evaluation."))
 
-            val json = JSONObject(rawJson)
-            fun snapHalfBand(value: Double): Double =
-                ((value * 2.0).roundToInt() / 2.0).coerceIn(4.0, 9.0)
+            val json = parseJsonObject(rawJson)
 
             val vocabArray = json.optJSONArray("vocabUpgrades")
             val vocabList = buildList {
@@ -222,19 +256,19 @@ class GeminiCoachService {
                 topic = topic.take(80),
                 durationSeconds = durationSeconds.coerceIn(5L, 7200L),
                 transcript = safeTranscript.take(15000),
-                overallBand = snapHalfBand(json.optDouble("overallBand", 6.5)),
-                cefrLabel = json.optString("cefrLabel", "B2 Upper-Intermediate").take(60),
-                fluencyBand = snapHalfBand(json.optDouble("fluencyBand", 6.5)),
-                fluencyNote = json.optString("fluencyNote", "Steady pacing with natural transitions.").take(300),
-                lexicalBand = snapHalfBand(json.optDouble("lexicalBand", 7.0)),
-                lexicalNote = json.optString("lexicalNote", "Good topic vocabulary and natural phrasing.").take(300),
-                grammarBand = snapHalfBand(json.optDouble("grammarBand", 6.5)),
-                grammarNote = json.optString("grammarNote", "Clear sentence structures with minor tense slips.").take(300),
-                pronunciationBand = snapHalfBand(json.optDouble("pronunciationBand", 6.5)),
-                pronunciationNote = json.optString("pronunciationNote", "Clear articulation and understandable stress patterns.").take(300),
-                grammarOriginal = json.optString("grammarOriginal", "").take(500),
-                grammarCorrected = json.optString("grammarCorrected", "").take(500),
-                grammarExplanation = json.optString("grammarExplanation", "").take(600),
+                overallBand = safeHalfBand(json, "overallBand", 6.5),
+                cefrLabel = json.optNonBlank("cefrLabel", "B2 Upper-Intermediate").take(60),
+                fluencyBand = safeHalfBand(json, "fluencyBand", 6.5),
+                fluencyNote = json.optNonBlank("fluencyNote", "Steady pacing with natural transitions.").take(300),
+                lexicalBand = safeHalfBand(json, "lexicalBand", 7.0),
+                lexicalNote = json.optNonBlank("lexicalNote", "Good topic vocabulary and natural phrasing.").take(300),
+                grammarBand = safeHalfBand(json, "grammarBand", 6.5),
+                grammarNote = json.optNonBlank("grammarNote", "Clear sentence structures with minor tense slips.").take(300),
+                pronunciationBand = safeHalfBand(json, "pronunciationBand", 6.5),
+                pronunciationNote = json.optNonBlank("pronunciationNote", "Clear articulation and understandable stress patterns.").take(300),
+                grammarOriginal = json.optString("grammarOriginal", "").trim().take(500),
+                grammarCorrected = json.optString("grammarCorrected", "").trim().take(500),
+                grammarExplanation = json.optString("grammarExplanation", "").trim().take(600),
                 vocabUpgrades = vocabList,
                 strategyTips = tipsList
             )
@@ -258,7 +292,7 @@ class GeminiCoachService {
             }
             val rawJson = response.text
                 ?: return Result.failure(IllegalStateException("Empty cue card response."))
-            val json = JSONObject(rawJson)
+            val json = parseJsonObject(rawJson)
             val bulletsArray = json.optJSONArray("bullets")
             val bullets = buildList {
                 if (bulletsArray != null) {
@@ -271,10 +305,10 @@ class GeminiCoachService {
             Result.success(
                 CueCardPrompt(
                     id = "ai_${System.currentTimeMillis()}",
-                    title = json.optString("title", "Describe a skill you recently learned."),
-                    subtitle = json.optString("subtitle", "Share how you learned it and why it matters to you."),
+                    title = json.optNonBlank("title", "Describe a skill you recently learned."),
+                    subtitle = json.optNonBlank("subtitle", "Share how you learned it and why it matters to you."),
                     bullets = if (bullets.size >= 3) bullets else CuratedContent.cueCards.first().bullets,
-                    topicTag = json.optString("topicTag", "Personal Growth")
+                    topicTag = json.optNonBlank("topicTag", "Personal Growth")
                 )
             )
         } catch (e: TimeoutCancellationException) {
