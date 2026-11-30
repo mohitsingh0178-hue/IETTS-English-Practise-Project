@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">SpeakMate AI</string>
+    <string name="cd_brand_logo">SpeakMate AI logo</string>
+    <string name="cd_toggle_theme">Switch appearance theme</string>
+    <string name="cd_notifications">Open notifications</string>
+    <string name="cd_profile_avatar">User profile avatar</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_session_help">Session coaching guide</string>
+    <string name="cd_next_word">Next word of the day</string>
+    <string name="cd_play_pronunciation">Play pronunciation audio</string>
+    <string name="cd_open_session_results">Open session feedback results</string>
+    <string name="cd_coach_avatar">AI Coach Emma avatar</string>
+    <string name="cd_featured_cue_image">Featured IELTS cue card illustration</string>
+    <string name="cd_record_voice">Toggle microphone voice recording</string>
+    <string name="cd_toggle_keyboard">Toggle text input keyboard</string>
+    <string name="cd_replay_coach">Replay or pause AI coach voice</string>
+    <string name="cd_send_message">Send spoken or typed message</string>
+    <string name="cd_shuffle_prompt">Shuffle IELTS cue card topic</string>
+    <string name="cd_generate_ai_prompt">Generate fresh IELTS cue card with AI</string>
+    <string name="cd_edit_avatar">Edit profile picture</string>
+    <string name="cd_delete_session">Delete practice session</string>
+    <string name="cd_close_sheet">Close panel</string>
+    <string name="cd_play_sample">Play corrected sentence audio</string>
+    <string name="cd_open_notes">Open preparation scratchpad notes</string>
+</resources>

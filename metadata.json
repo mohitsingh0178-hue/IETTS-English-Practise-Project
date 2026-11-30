@@ -1,0 +1,6 @@
+{
+  "name": "SpeakMate AI",
+  "description": "AI-powered English speaking coach and IELTS test preparation app with real-time conversation practice, cue card simulations, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

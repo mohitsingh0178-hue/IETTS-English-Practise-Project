@@ -1,0 +1,182 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidBand(v) {
+      return v is number && v >= 0.0 && v <= 9.0;
+    }
+
+    function isValidPercent(v) {
+      return v is int && v >= 0 && v <= 100;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60 &&
+             data.email is string && data.email.size() <= 120 &&
+             (!('photoUrl' in data) || data.photoUrl == null || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             data.cefrLevel is string && data.cefrLevel.size() <= 10 && data.cefrLevel in ['A2', 'B1', 'B2', 'C1', 'C2'] &&
+             data.targetBand is number && data.targetBand >= 5.0 && data.targetBand <= 9.0 &&
+             isValidBand(data.currentBand) &&
+             data.targetAccent is string && data.targetAccent.size() <= 20 && data.targetAccent in ['BRITISH', 'AMERICAN', 'AUSTRALIAN'] &&
+             data.dailyGoalMinutes is int && data.dailyGoalMinutes >= 5 && data.dailyGoalMinutes <= 60 &&
+             data.todayMinutes is int && data.todayMinutes >= 0 && data.todayMinutes <= 600 &&
+             data.correctionStrictness is string && data.correctionStrictness.size() <= 20 && data.correctionStrictness in ['GENTLE', 'BALANCED', 'STRICT'] &&
+             data.primaryPurpose is string && data.primaryPurpose.size() >= 1 && data.primaryPurpose.size() <= 80 &&
+             data.dailyReminderEnabled is bool &&
+             data.streakFreezeEnabled is bool &&
+             data.vocabWordAlertEnabled is bool &&
+             data.themeMode is string && data.themeMode.size() <= 10 && data.themeMode in ['LIGHT', 'DARK', 'OLED'] &&
+             data.audioQuality is string && data.audioQuality.size() <= 20 && data.audioQuality in ['STUDIO_HD', 'STANDARD', 'OFFLINE_LOW'] &&
+             data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650 &&
+             data.bestStreakDays is int && data.bestStreakDays >= 0 && data.bestStreakDays <= 3650 &&
+             data.totalPracticeMinutes is int && data.totalPracticeMinutes >= 0 && data.totalPracticeMinutes <= 100000 &&
+             data.sessionsCompleted is int && data.sessionsCompleted >= 0 && data.sessionsCompleted <= 100000 &&
+             data.vocabMastered is int && data.vocabMastered >= 0 && data.vocabMastered <= 50000 &&
+             data.weeklyMinutes is list && data.weeklyMinutes.size() == 7 && data.weeklyMinutes[0] is int &&
+             data.bandHistory is list && data.bandHistory.size() <= 12 && (data.bandHistory.size() == 0 || data.bandHistory[0] is number) &&
+             isValidPercent(data.pronunciationScore) &&
+             isValidPercent(data.grammarScore) &&
+             isValidPercent(data.vocabularyScore) &&
+             isValidPercent(data.fluencyScore);
+    }
+
+    function isValidPracticeSession(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.mode is string && data.mode.size() <= 24 && data.mode in ['CONVERSATION', 'IELTS_PART_1', 'IELTS_PART_2', 'IELTS_PART_3', 'IELTS_FULL', 'PRONUNCIATION', 'GRAMMAR'] &&
+             data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 80 &&
+             data.durationSeconds is int && data.durationSeconds >= 0 && data.durationSeconds <= 7200 &&
+             data.transcript is string && data.transcript.size() <= 15000 &&
+             isValidBand(data.overallBand) &&
+             data.cefrLabel is string && data.cefrLabel.size() >= 1 && data.cefrLabel.size() <= 60 &&
+             isValidBand(data.fluencyBand) &&
+             data.fluencyNote is string && data.fluencyNote.size() <= 300 &&
+             isValidBand(data.lexicalBand) &&
+             data.lexicalNote is string && data.lexicalNote.size() <= 300 &&
+             isValidBand(data.grammarBand) &&
+             data.grammarNote is string && data.grammarNote.size() <= 300 &&
+             isValidBand(data.pronunciationBand) &&
+             data.pronunciationNote is string && data.pronunciationNote.size() <= 300 &&
+             data.grammarOriginal is string && data.grammarOriginal.size() <= 500 &&
+             data.grammarCorrected is string && data.grammarCorrected.size() <= 500 &&
+             data.grammarExplanation is string && data.grammarExplanation.size() <= 600 &&
+             data.vocabUpgrades is list && data.vocabUpgrades.size() <= 6 && (data.vocabUpgrades.size() == 0 || data.vocabUpgrades[0] is string) &&
+             data.strategyTips is list && data.strategyTips.size() <= 5 && (data.strategyTips.size() == 0 || data.strategyTips[0] is string);
+    }
+
+    match /users/{userId} {
+      // Owner-only access (PII email strictly isolated)
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'email', 'cefrLevel', 'targetBand', 'currentBand',
+                         'targetAccent', 'dailyGoalMinutes', 'todayMinutes', 'correctionStrictness',
+                         'primaryPurpose', 'dailyReminderEnabled', 'streakFreezeEnabled',
+                         'vocabWordAlertEnabled', 'themeMode', 'audioQuality', 'streakDays',
+                         'bestStreakDays', 'totalPracticeMinutes', 'sessionsCompleted',
+                         'vocabMastered', 'weeklyMinutes', 'bandHistory', 'pronunciationScore',
+                         'grammarScore', 'vocabularyScore', 'fluencyScore', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'photoUrl', 'cefrLevel', 'targetBand',
+                         'currentBand', 'targetAccent', 'dailyGoalMinutes', 'todayMinutes',
+                         'correctionStrictness', 'primaryPurpose', 'dailyReminderEnabled',
+                         'streakFreezeEnabled', 'vocabWordAlertEnabled', 'themeMode', 'audioQuality',
+                         'streakDays', 'bestStreakDays', 'totalPracticeMinutes', 'sessionsCompleted',
+                         'vocabMastered', 'weeklyMinutes', 'bandHistory', 'pronunciationScore',
+                         'grammarScore', 'vocabularyScore', 'fluencyScore', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time;
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().email == existing().email &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       (
+                         // Action 1: Update profile & learning preferences
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'photoUrl', 'targetAccent', 'dailyGoalMinutes',
+                           'correctionStrictness', 'primaryPurpose', 'dailyReminderEnabled',
+                           'streakFreezeEnabled', 'vocabWordAlertEnabled', 'themeMode',
+                           'audioQuality', 'targetBand', 'updatedAt'
+                         ]) ||
+                         // Action 2: Record completed practice session analytics
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'currentBand', 'cefrLevel', 'todayMinutes', 'streakDays',
+                           'bestStreakDays', 'totalPracticeMinutes', 'sessionsCompleted',
+                           'vocabMastered', 'weeklyMinutes', 'bandHistory',
+                           'pronunciationScore', 'grammarScore', 'vocabularyScore',
+                           'fluencyScore', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /sessions/{sessionId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(sessionId);
+        allow list: if isOwner(userId) && isValidId(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(userId) &&
+                         isValidId(sessionId) &&
+                         isValidPracticeSession(incoming()) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'mode', 'topic', 'durationSeconds', 'transcript',
+                           'overallBand', 'cefrLabel', 'fluencyBand', 'fluencyNote', 'lexicalBand',
+                           'lexicalNote', 'grammarBand', 'grammarNote', 'pronunciationBand',
+                           'pronunciationNote', 'grammarOriginal', 'grammarCorrected',
+                           'grammarExplanation', 'vocabUpgrades', 'strategyTips', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'mode', 'topic', 'durationSeconds', 'transcript',
+                           'overallBand', 'cefrLabel', 'fluencyBand', 'fluencyNote', 'lexicalBand',
+                           'lexicalNote', 'grammarBand', 'grammarNote', 'pronunciationBand',
+                           'pronunciationNote', 'grammarOriginal', 'grammarCorrected',
+                           'grammarExplanation', 'vocabUpgrades', 'strategyTips', 'createdAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time;
+
+        // Completed AI evaluation records are immutable
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(sessionId);
+      }
+    }
+  }
+}

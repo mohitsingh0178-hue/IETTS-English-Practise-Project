@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner profile, preferences, theme mode, and speaking analytics stored per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Learner email address (owner-private PII)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar image URL."
+        },
+        "cefrLevel": {
+          "type": "string",
+          "enum": ["A2", "B1", "B2", "C1", "C2"],
+          "description": "Current CEFR proficiency level."
+        },
+        "targetBand": {
+          "type": "number",
+          "description": "Target IELTS speaking band score (5.0 to 9.0)."
+        },
+        "currentBand": {
+          "type": "number",
+          "description": "Estimated current IELTS speaking band score (0.0 to 9.0)."
+        },
+        "targetAccent": {
+          "type": "string",
+          "enum": ["BRITISH", "AMERICAN", "AUSTRALIAN"],
+          "description": "Preferred English accent focus."
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily speaking target in minutes (5 to 60)."
+        },
+        "todayMinutes": {
+          "type": "integer",
+          "description": "Minutes practiced today."
+        },
+        "correctionStrictness": {
+          "type": "string",
+          "enum": ["GENTLE", "BALANCED", "STRICT"],
+          "description": "AI grammar and pronunciation correction strictness."
+        },
+        "primaryPurpose": {
+          "type": "string",
+          "description": "Learner primary speaking objective."
+        },
+        "dailyReminderEnabled": {
+          "type": "boolean",
+          "description": "Whether daily practice reminders are enabled."
+        },
+        "streakFreezeEnabled": {
+          "type": "boolean",
+          "description": "Whether streak freeze protection is active."
+        },
+        "vocabWordAlertEnabled": {
+          "type": "boolean",
+          "description": "Whether Word of the Day alerts are enabled."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["LIGHT", "DARK", "OLED"],
+          "description": "Selected visual theme mode."
+        },
+        "audioQuality": {
+          "type": "string",
+          "enum": ["STUDIO_HD", "STANDARD", "OFFLINE_LOW"],
+          "description": "Voice audio quality preset."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Active daily streak count."
+        },
+        "bestStreakDays": {
+          "type": "integer",
+          "description": "Longest recorded streak count."
+        },
+        "totalPracticeMinutes": {
+          "type": "integer",
+          "description": "Cumulative speaking minutes."
+        },
+        "sessionsCompleted": {
+          "type": "integer",
+          "description": "Total completed practice sessions."
+        },
+        "vocabMastered": {
+          "type": "integer",
+          "description": "Total vocabulary words mastered."
+        },
+        "weeklyMinutes": {
+          "type": "array",
+          "description": "7-element array of daily speaking minutes from Monday to Sunday."
+        },
+        "bandHistory": {
+          "type": "array",
+          "description": "Recent weekly estimated IELTS band scores (up to 12 entries)."
+        },
+        "pronunciationScore": {
+          "type": "integer",
+          "description": "Pronunciation mastery percentage (0-100)."
+        },
+        "grammarScore": {
+          "type": "integer",
+          "description": "Spoken grammar mastery percentage (0-100)."
+        },
+        "vocabularyScore": {
+          "type": "integer",
+          "description": "Vocabulary range mastery percentage (0-100)."
+        },
+        "fluencyScore": {
+          "type": "integer",
+          "description": "Conversational fluency mastery percentage (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "cefrLevel",
+        "targetBand",
+        "currentBand",
+        "targetAccent",
+        "dailyGoalMinutes",
+        "todayMinutes",
+        "correctionStrictness",
+        "primaryPurpose",
+        "dailyReminderEnabled",
+        "streakFreezeEnabled",
+        "vocabWordAlertEnabled",
+        "themeMode",
+        "audioQuality",
+        "streakDays",
+        "bestStreakDays",
+        "totalPracticeMinutes",
+        "sessionsCompleted",
+        "vocabMastered",
+        "weeklyMinutes",
+        "bandHistory",
+        "pronunciationScore",
+        "grammarScore",
+        "vocabularyScore",
+        "fluencyScore",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Completed speaking session with transcript and structured Gemini AI IELTS evaluation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Session display title."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["CONVERSATION", "IELTS_PART_1", "IELTS_PART_2", "IELTS_PART_3", "IELTS_FULL", "PRONUNCIATION", "GRAMMAR"],
+          "description": "Speaking practice mode."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Conversation or cue card topic."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Recorded speaking duration in seconds."
+        },
+        "transcript": {
+          "type": "string",
+          "description": "Full learner speaking transcript."
+        },
+        "overallBand": {
+          "type": "number",
+          "description": "Estimated IELTS speaking band score."
+        },
+        "cefrLabel": {
+          "type": "string",
+          "description": "CEFR level label such as B2 Upper-Intermediate."
+        },
+        "fluencyBand": {
+          "type": "number",
+          "description": "Fluency and coherence sub-band score."
+        },
+        "fluencyNote": {
+          "type": "string",
+          "description": "Short fluency summary feedback."
+        },
+        "lexicalBand": {
+          "type": "number",
+          "description": "Lexical resource sub-band score."
+        },
+        "lexicalNote": {
+          "type": "string",
+          "description": "Short lexical summary feedback."
+        },
+        "grammarBand": {
+          "type": "number",
+          "description": "Grammatical range and accuracy sub-band score."
+        },
+        "grammarNote": {
+          "type": "string",
+          "description": "Short grammar summary feedback."
+        },
+        "pronunciationBand": {
+          "type": "number",
+          "description": "Pronunciation sub-band score."
+        },
+        "pronunciationNote": {
+          "type": "string",
+          "description": "Short pronunciation summary feedback."
+        },
+        "grammarOriginal": {
+          "type": "string",
+          "description": "Original learner sentence needing refinement."
+        },
+        "grammarCorrected": {
+          "type": "string",
+          "description": "Natural Band 8+ reconstruction."
+        },
+        "grammarExplanation": {
+          "type": "string",
+          "description": "Explanation of the grammatical upgrade."
+        },
+        "vocabUpgrades": {
+          "type": "array",
+          "description": "Up to 6 pipe-delimited vocabulary upgrade strings (used|label|alt1,alt2)."
+        },
+        "strategyTips": {
+          "type": "array",
+          "description": "Up to 5 pipe-delimited examiner strategy drills (title|detail)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mode",
+        "topic",
+        "durationSeconds",
+        "transcript",
+        "overallBand",
+        "cefrLabel",
+        "fluencyBand",
+        "fluencyNote",
+        "lexicalBand",
+        "lexicalNote",
+        "grammarBand",
+        "grammarNote",
+        "pronunciationBand",
+        "pronunciationNote",
+        "grammarOriginal",
+        "grammarCorrected",
+        "grammarExplanation",
+        "vocabUpgrades",
+        "strategyTips",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated learner profile, preferences, and aggregate analytics."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Owner-isolated completed speaking sessions and Gemini AI evaluations."
+    }
+  }
+}

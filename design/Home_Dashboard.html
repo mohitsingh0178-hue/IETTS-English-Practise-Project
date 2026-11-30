@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#005236", "surface-variant": "#dae2fd", "tertiary-fixed-dim": "#ffb95f", "surface-container": "#eaedff", "surface-container-high": "#e2e7ff", "tertiary-container": "#996100", "inverse-primary": "#b4c5ff", "tertiary": "#784b00", "on-tertiary-fixed-variant": "#653e00", "surface": "#faf8ff", "tertiary-fixed": "#ffddb8", "surface-tint": "#0053db", "on-error": "#ffffff", "secondary-container": "#6cf8bb", "outline": "#737686", "error": "#ba1a1a", "secondary-fixed": "#6ffbbe", "on-primary-fixed": "#00174b", "surface-container-low": "#f2f3ff", "on-error-container": "#93000a", "inverse-on-surface": "#eef0ff", "on-primary-fixed-variant": "#003ea8", "surface-dim": "#d2d9f4", "primary-fixed-dim": "#b4c5ff", "primary-fixed": "#dbe1ff", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-tertiary-fixed": "#2a1700", "on-primary": "#ffffff", "surface-bright": "#faf8ff", "primary": "#004ac6", "on-secondary-fixed": "#002113", "on-background": "#131b2e", "on-secondary": "#ffffff", "primary-container": "#2563eb", "on-tertiary": "#ffffff", "on-secondary-container": "#00714d", "secondary-fixed-dim": "#4edea3", "background": "#faf8ff", "outline-variant": "#c3c6d7", "on-surface-variant": "#434655", "secondary": "#006c49", "on-primary-container": "#eeefff", "inverse-surface": "#283044", "on-tertiary-container": "#ffeedd", "on-surface": "#131b2e", "surface-container-highest": "#dae2fd" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "gutter": "1rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "margin-mobile": "1rem", "margin": "1.5rem", "space-xl": "2rem" }, "fontFamily": { "body-md": ["Inter"], "body-sm": ["Inter"], "label-md": ["Inter"], "headline-lg": ["Inter"], "label-lg": ["Inter"], "display-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "label-sm": ["Inter"], "display-md": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "body-lg": ["Inter"] }, "fontSize": { "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-lg": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "display-lg": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.03em", "fontWeight": "500" }], "display-md": ["2.75rem", { "lineHeight": "3.25rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "fontWeight": "600" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }] } } } }</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; min-height: 100vh; } body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-surface-variant selection:text-primary"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="flex justify-between items-center px-margin-mobile h-6 text-on-surface select-none pt-1"><span class="font-label-sm text-label-sm font-semibold tracking-normal">9:41</span><div class="flex items-center space-x-1.5"><span class="material-symbols-outlined text-[16px] leading-none">signal_cellular_alt</span><span class="material-symbols-outlined text-[16px] leading-none">wifi</span><span class="material-symbols-outlined text-[18px] leading-none">battery_full</span></div></div><div class="h-14 px-margin-mobile flex items-center justify-between"><div class="flex items-center space-x-space-sm"><img alt="SpeakMate AI Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY4GoH3zmEt7t1iYUjI_17lsi1vcH3Sy8KF_pJELrzfx13zMEViOGSzQSIDXA3BOWKiyHO8Pa7Gvuh0JC8yNIPPQZK_VPU1MaIdZ9NmylF-7UGxsz-sRDEq9NSLO_yktK_2zQIZ7ef2b34EhzH8cfr1zCf1XAsNB52ioxDLqedvhyGpWvNMdrDhitQ0qUbzr8QFjjfuiMNQR6EZvYKpWsZ3FtzscrV8MSdoaWq9Bc"/><div class="flex flex-col"><span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">SpeakMate AI</span><span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">Home</span></div></div><div class="flex items-center space-x-space-xs"><button aria-label="Notifications" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-full transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">notifications</span></button><div class="min-w-[44px] min-h-[44px] flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shadow-[0_1px_4px_rgba(0,0,0,0.08)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACOzbYAlgxA3sgkl-DybblyBJL0LIhd2wDzaqofLFdj9uMqshW7IUHLDlWodsFiijJAMIXmpLH4x5FpdQZd8a0wmCVHWF9T_XgFkLla164rUEb_1rimEAPnBjCPi-a8KwnCBqyGL_OMci7s3vpsSYKb3-1iTiUtgcqHR1fpyJdaPUf644xV68lkBQimZoeGcZlBnPii9XTofj8wNxbCfErj6ESb0D-_W5RRM1MmhQ"/></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin-mobile pb-space-lg space-y-space-md">
+<!-- Welcome & Identity Strip -->
+<section class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center space-x-1.5">
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Good morning, Priya!</h1>
+<span class="text-xl animate-bounce">👋</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ready to improve your English today?</p>
+</div>
+<!-- Avatar with active online indicator badge -->
+<div class="relative flex items-center justify-center">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm bg-surface-container" data-alt="Photorealistic close-up portrait of a warm smiling young South Asian woman with glasses and headphones, natural morning ambient lighting, navy blue professional tone, clean modern aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-1XB_rYwF-19SjHY_N-zWi58LLIj_FPMY6xHoaY-mV1M4pTln-TDZPhKnPbjnGQ084S6amHuxf3Vdm7b0frdNAQEF5hU3Mm-4KQ0NTVieSuvMcoR7qyPY8G-Xv3ADyB5irHlHR-26kuBqR5LJE-4aaONjXUbHxbsAGK3aC5q4qG2eEW-3onNEdLD6SxmfcOz5hqLh52BJz5zmWxVxZT70193FWec3AymK0gpCwFQ"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary rounded-full shadow-[0_0_0_2px_#faf8ff]"></span>
+</div>
+</section>
+<!-- Streak & Daily Goal Combined Hero Card -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm space-y-space-md">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-space-sm">
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shadow-sm">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">6 Day Streak!</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed font-label-sm text-label-sm text-on-tertiary-fixed font-bold">Top 5%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Practice today to hit your 7-day milestone</p>
+</div>
+</div>
+</div>
+<!-- 7-Day Pill Tracker -->
+<div class="grid grid-cols-7 gap-1.5 pt-1">
+<!-- Mon (Done) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">M</span>
+<div class="w-8 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<!-- Tue (Done) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">T</span>
+<div class="w-8 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<!-- Wed (Done) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">W</span>
+<div class="w-8 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<!-- Thu (Done) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">T</span>
+<div class="w-8 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<!-- Fri (Done) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">F</span>
+<div class="w-8 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<!-- Sat (Done) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">S</span>
+<div class="w-8 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<!-- Sun (Today / Milestone Target) -->
+<div class="flex flex-col items-center space-y-1">
+<span class="font-label-sm text-label-sm font-bold text-primary">S</span>
+<div class="w-8 h-9 rounded-lg bg-primary-fixed flex items-center justify-center text-primary relative shadow-sm">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-primary-container rounded-full animate-ping"></span>
+</div>
+</div>
+</div>
+<!-- Daily Speaking Target Bar -->
+<div class="pt-space-xs space-y-1.5">
+<div class="flex justify-between items-center text-label-sm font-label-sm">
+<span class="text-on-surface font-semibold flex items-center space-x-1">
+<span class="material-symbols-outlined text-[15px] text-primary">timer</span>
+<span>Daily Goal: 15 / 20 mins speaking</span>
+</span>
+<span class="font-bold text-primary">75%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500 ease-out" style="width: 75%;"></div>
+</div>
+</div>
+</section>
+<!-- Large Featured Recommendation Hero Card -->
+<section class="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary via-primary-container to-surface-tint p-space-md text-on-primary shadow-md">
+<!-- Ambient Waveform Graphic in background -->
+<div class="absolute -right-8 -bottom-6 opacity-15 pointer-events-none flex items-end space-x-1.5 h-36">
+<div class="w-2.5 h-16 bg-on-primary rounded-full animate-pulse"></div>
+<div class="w-2.5 h-28 bg-on-primary rounded-full"></div>
+<div class="w-2.5 h-20 bg-on-primary rounded-full animate-pulse"></div>
+<div class="w-2.5 h-32 bg-on-primary rounded-full"></div>
+<div class="w-2.5 h-12 bg-on-primary rounded-full"></div>
+<div class="w-2.5 h-24 bg-on-primary rounded-full animate-pulse"></div>
+</div>
+<div class="relative z-10 flex flex-col space-y-space-sm">
+<div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full bg-on-primary/15 backdrop-blur-sm self-start">
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed">auto_awesome</span>
+<span class="font-label-sm text-label-sm tracking-wide text-on-primary font-medium">Recommended for you: Job Interview Prep</span>
+</div>
+<div class="space-y-1 pt-1">
+<h2 class="font-headline-sm text-headline-sm font-bold leading-tight">Start Speaking Practice</h2>
+<p class="font-body-sm text-body-sm text-on-primary-container max-w-[85%]">Simulate behavioral interview questions with natural adaptive follow-ups.</p>
+</div>
+<div class="pt-space-xs flex items-center justify-between">
+<button class="min-h-[48px] px-space-md py-2.5 bg-surface-container-lowest text-primary font-label-lg text-label-lg rounded-full shadow-md flex items-center space-x-2 active:scale-95 transition-transform hover:bg-surface-container" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+<span>Start 5-min session</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Waveform mini pulse indicator -->
+<div class="flex items-center space-x-1 px-2 py-1 rounded-full bg-on-primary/10">
+<span class="w-1.5 h-3 bg-secondary-container rounded-full animate-bounce"></span>
+<span class="w-1.5 h-5 bg-secondary-container rounded-full animate-pulse"></span>
+<span class="w-1.5 h-2.5 bg-secondary-container rounded-full animate-bounce"></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid (2x2) -->
+<section class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Quick Practice Modes</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tap to launch</span>
+</div>
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<!-- 1. AI Conversation -->
+<div class="flex flex-col justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-sm min-h-[128px] active:scale-[0.98] transition-all cursor-pointer" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">forum</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+<span>Live</span>
+</span>
+</div>
+<div class="mt-2">
+<span class="font-label-lg text-label-lg font-bold text-on-surface block leading-snug">AI Conversation</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Freeform open chat</p>
+</div>
+</div>
+<!-- 2. IELTS Speaking -->
+<div class="flex flex-col justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-sm min-h-[128px] active:scale-[0.98] transition-all cursor-pointer" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[22px]">school</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm font-bold">Band 7.5</span>
+</div>
+<div class="mt-2">
+<span class="font-label-lg text-label-lg font-bold text-on-surface block leading-snug">IELTS Speaking</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Parts 1, 2 &amp; 3 Mocks</p>
+</div>
+</div>
+<!-- 3. Pronunciation -->
+<div class="flex flex-col justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-sm min-h-[128px] active:scale-[0.98] transition-all cursor-pointer" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-xl bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">graphic_eq</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold">Phonemes</span>
+</div>
+<div class="mt-2">
+<span class="font-label-lg text-label-lg font-bold text-on-surface block leading-snug">Pronunciation</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Pitch &amp; Intonation</p>
+</div>
+</div>
+<!-- 4. Grammar Coach -->
+<div class="flex flex-col justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-sm min-h-[128px] active:scale-[0.98] transition-all cursor-pointer" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined text-[22px]">spellcheck</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed-dim/30 text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold">Adaptive</span>
+</div>
+<div class="mt-2">
+<span class="font-label-lg text-label-lg font-bold text-on-surface block leading-snug">Grammar Coach</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Syntactic corrections</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Daily Vocabulary Booster Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">lightbulb</span>
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Word of the Day</span>
+</div>
+<button aria-label="Play pronunciation audio" class="min-w-[48px] min-h-[48px] flex items-center justify-center bg-surface-container-lowest text-primary rounded-full shadow-sm active:scale-95 transition-transform" id="vocabAudioBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">volume_up</span>
+</button>
+</div>
+<div>
+<div class="flex items-baseline space-x-2">
+<h4 class="font-headline-md text-headline-md font-bold text-on-surface">Eloquent</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono bg-surface-container px-2 py-0.5 rounded">/ˈel.ə.kwənt/</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant italic">adj.</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-1 leading-relaxed">
+        Fluent or persuasive in speaking or writing.
+      </p>
+</div>
+<!-- Example Sentence Box -->
+<div class="p-space-sm bg-surface-container-lowest rounded-lg">
+<span class="font-label-sm text-label-sm font-bold text-on-surface-variant uppercase tracking-wider block mb-0.5">Example</span>
+<p class="font-body-sm text-body-sm text-on-surface italic">
+        "Her <span class="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-2">eloquent</span> speech impressed the IELTS examiners."
+      </p>
+</div>
+</section>
+<!-- Recent Practice Sessions -->
+<section class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Recent Sessions</h3>
+<a class="font-label-md text-label-md text-primary font-bold min-h-[48px] flex items-center" href="#">View All</a>
+</div>
+<div class="space-y-space-xs">
+<!-- Session 1 -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center space-x-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">local_cafe</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg font-bold text-on-surface truncate block">Coffee Shop Roleplay</span>
+<div class="flex items-center space-x-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>8 mins</span>
+<span>•</span>
+<span class="text-secondary font-semibold">Fluency 88%</span>
+</div>
+</div>
+</div>
+<button aria-label="Review Coffee Shop session" class="min-w-[48px] min-h-[48px] flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<!-- Session 2 -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center space-x-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+</div>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg font-bold text-on-surface truncate block">IELTS Part 1 Intro</span>
+<div class="flex items-center space-x-2 text-label-sm font-label-sm text-on-surface-variant">
+<span>5 mins</span>
+<span>•</span>
+<span class="text-primary font-semibold">Band 6.5</span>
+</div>
+</div>
+</div>
+<button aria-label="Review IELTS Part 1 session" class="min-w-[48px] min-h-[48px] flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Micro-interaction for the audio pronunciation button
+  const audioBtn = document.getElementById('vocabAudioBtn');
+  if (audioBtn) {
+    audioBtn.addEventListener('click', () => {
+      const icon = audioBtn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = 'graphic_eq';
+        audioBtn.classList.add('bg-primary', 'text-on-primary');
+        audioBtn.classList.remove('bg-surface-container-lowest', 'text-primary');
+        setTimeout(() => {
+          icon.textContent = 'volume_up';
+          audioBtn.classList.remove('bg-primary', 'text-on-primary');
+          audioBtn.classList.add('bg-surface-container-lowest', 'text-primary');
+        }, 1200);
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_16px_rgba(15,23,42,0.06)]" data-active-classes="[&amp;_.nav-pill]:bg-surface-container [&amp;_.nav-pill]:w-16 [&amp;_.nav-icon]:text-primary-container [&amp;_.nav-label]:text-primary-container [&amp;_.nav-label]:font-bold"><div class="flex items-center justify-around h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 transition-all text-on-surface-variant hover:text-on-surface group [&amp;_.nav-pill]:bg-surface-container [&amp;_.nav-pill]:w-16 [&amp;_.nav-icon]:text-primary-container [&amp;_.nav-label]:text-primary-container [&amp;_.nav-label]:font-bold" data-path="home" href="#"><div class="nav-pill flex items-center justify-center w-12 h-8 rounded-full transition-all duration-200 ease-out mb-0.5"><span class="nav-icon material-symbols-outlined text-[24px] transition-colors">home</span></div><span class="nav-label font-label-sm text-label-sm tracking-wide text-on-surface-variant transition-colors">Home</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 transition-all text-on-surface-variant hover:text-on-surface group" data-path="practice" href="#"><div class="nav-pill flex items-center justify-center w-12 h-8 rounded-full transition-all duration-200 ease-out mb-0.5"><span class="nav-icon material-symbols-outlined text-[24px] transition-colors">record_voice_over</span></div><span class="nav-label font-label-sm text-label-sm tracking-wide text-on-surface-variant transition-colors">Practice</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 transition-all text-on-surface-variant hover:text-on-surface group" data-path="progress" href="#"><div class="nav-pill flex items-center justify-center w-12 h-8 rounded-full transition-all duration-200 ease-out mb-0.5"><span class="nav-icon material-symbols-outlined text-[24px] transition-colors">insights</span></div><span class="nav-label font-label-sm text-label-sm tracking-wide text-on-surface-variant transition-colors">Progress</span></a><a class="flex flex-col items-center justify-center min-w-[48px] min-h-[48px] py-1 transition-all text-on-surface-variant hover:text-on-surface group" data-path="profile" href="#"><div class="nav-pill flex items-center justify-center w-12 h-8 rounded-full transition-all duration-200 ease-out mb-0.5"><span class="nav-icon material-symbols-outlined text-[24px] transition-colors">account_circle</span></div><span class="nav-label font-label-sm text-label-sm tracking-wide text-on-surface-variant transition-colors">Profile</span></a></div></nav></body></html>
